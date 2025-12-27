@@ -1,0 +1,103 @@
+﻿<Window x:Class="Recipes.View.Windows.AddBoockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Recipes.View.Windows"
+        mc:Ignorable="d"
+        Title="Создание книги" Icon="/Source/ikonka.ico" 
+        MinHeight="700" MinWidth="600"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="White" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Новая кулинарная книга" Margin="0,0,0,20" Style="{StaticResource MainTextBlockStyle}"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Название книги *" Margin="0,0,0,5"  Style="{StaticResource MiniTextBlockStyle}"/>
+                    <TextBox x:Name="BookNameTextBox" Style="{StaticResource TextBoxStyle}" MaxLength="20"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Описание (необязательно)" Margin="0,0,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+                    <TextBox x:Name="DescriptionTextBox" Height="100" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                             Style="{StaticResource TextBoxStyle}" MaxLength="70"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Width="170">
+                <TextBlock Text="Обложка книги" Margin="0,0,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+
+                <Border x:Name="CoverBorder" Width="160" Height="150" Style="{StaticResource BorderStyle}"
+                        Cursor="Hand" MouseLeftButtonDown="ImageArea_MouseDown">
+
+                    <Grid>
+                        <Image x:Name="CoverImage" Stretch="Uniform" MaxHeight="148" MaxWidth="148"/>
+
+                        <TextBlock x:Name="NoCoverText" Text="Нажмите, чтобы загрузить фото" 
+                                   TextAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False"
+                                   VerticalAlignment="Center" Style="{StaticResource MiniTextBlockStyle}"/>
+                        <Button x:Name="RemoveCoverButton" Content="✕" FontSize="8"
+                                Click="RemoveCoverButton_Click" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                Width="20" Height="20" Margin="0,5,5,0" Style="{StaticResource ButtonStyle}"
+                                Visibility="Collapsed"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="20,0,20,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Выберите рецепты для книги" VerticalAlignment="Center" Style="{StaticResource MiniTextBlockStyle}"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBox x:Name="SearchRecipeTextBox" Width="200" Height="30" Margin="0,0,10,0" TextChanged="SearchRecipeTextBox_TextChanged"
+                     Style="{StaticResource TextBoxStyle}"/>
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="1" BorderBrush="#e0e0e0" BorderThickness="1" CornerRadius="5">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="10" MaxHeight="200">
+                    <ItemsControl x:Name="RecipesList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Название}" Tag="{Binding IdРецепта}" IsChecked="{Binding IsSelected}" 
+                                  Margin="0,5,0,5" Style="{StaticResource GreenCheckBoxStyle}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="CancelButton" Content="Отмена" Width="100" Height="35" Click="CancelButton_Click" Margin="0,0,10,0"
+                    Style="{StaticResource ButtonStyle}"/>
+            <Button x:Name="SaveButton" Content="Создать книгу" Width="130" Height="35" Click="SaveButton_Click"
+                    Style="{StaticResource ButtonStyle}"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,310 @@
+﻿<Window x:Class="Recipes.View.Windows.EditRecipeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Recipes.View.Windows"
+        mc:Ignorable="d" 
+        Title="Редактирование рецепта" Icon="/Source/ikonka.ico"
+        MinHeight="700" MinWidth="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Редактирование рецепта" Margin="0,0,0,15" Style="{StaticResource MainTextBlockStyle}"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Height="200" Margin="0,0,0,15" Style="{StaticResource BorderStyle}">
+                        <Grid MouseDown="ImageArea_MouseDown">
+                            <Image x:Name="RecipeImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="ImagePlaceholder" Text="Нажмите для выбора изображения" 
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource MiniTextBlockStyle}"/>
+                        </Grid>
+                    </Border>
+
+                    <TextBlock Text="Название рецепта:" Margin="0,0,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+                    <TextBox x:Name="NameTextBox" Height="30" Margin="0,0,0,15" Style="{StaticResource TextBoxStyle}"/>
+
+                    <TextBlock Text="Описание:" Margin="0,0,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+                    <TextBox x:Name="DescriptionTextBox" Height="80" Margin="0,0,0,15" TextWrapping="Wrap" AcceptsReturn="True" 
+                             VerticalScrollBarVisibility="Auto" Style="{StaticResource TextBoxStyle}"/>
+
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Orientation="Vertical" Margin="0,0,0,10">
+                                <TextBlock Text="Время приготовления" Margin="0,0,0,3" Style="{StaticResource MiniTextBlockStyle}"/>
+                                <TextBlock Text="(в минутах)" Margin="0,0,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+                                <TextBox x:Name="CookingTimeTextBox" Height="30" Style="{StaticResource TextBoxStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Orientation="Vertical">
+                                <TextBlock Text="Количество порций" Margin="0,0,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+                                <TextBox x:Name="ServingsTextBox" Height="30" Style="{StaticResource TextBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Grid.Column="2">
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Text="Уровень сложности" Margin="0,0,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+                                <ComboBox x:Name="DifficultyComboBox" Height="40" Style="{StaticResource GreenComboBoxStyle}">
+                                    <ComboBoxItem Content="легкая" IsSelected="True"/>
+                                    <ComboBoxItem Content="средняя"/>
+                                    <ComboBoxItem Content="сложная"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="Категории:" Margin="0,0,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+
+                            <Grid Grid.Row="1" Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <ListBox x:Name="CategoriesListBox" Grid.Column="0" Height="150" Margin="0,0,10,0" SelectionMode="Multiple"
+                                         DisplayMemberPath="НазваниеКатегории" Style="{StaticResource GreenListBoxStyle}"/>
+
+                                <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Right">
+                                    <Button x:Name="AddCategoryBtn" Content="Добавить" Width="100" Height="35" Margin="0,0,0,5"
+                                            Click="AddCategoryBtn_Click" Style="{StaticResource ButtonStyle}"/>
+
+                                    <Button x:Name="RemoveCategoryBtn" Content="Удалить" Width="100" Height="35" Margin="0,0,0,5"
+                                            Click="RemoveCategoryBtn_Click" Style="{StaticResource ButtonStyle}"/>
+
+                                    <Button x:Name="AddNewCategoryBtn" Content="Создать" Width="100" Height="35"
+                                            Click="AddNewCategoryBtn_Click" Style="{StaticResource ButtonStyle}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Grid.Row="2" Text="Выбранные категории:" Margin="0,10,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+
+                            <Border Grid.Row="3" Style="{StaticResource BorderStyle}" MaxHeight="80">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl x:Name="SelectedCategoriesItemsControl">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Margin="2" Style="{StaticResource BorderStyle}">
+                                                    <TextBlock Text="{Binding НазваниеКатегории}" Style="{StaticResource MiniTextBlockStyle}"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+
+                        <Rectangle Grid.Column="1" Fill="#b2cea2" Width="1" VerticalAlignment="Stretch"/>
+
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="Теги:" Margin="0,0,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+
+                            <Grid Grid.Row="1" Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <ListBox x:Name="TagsListBox" Grid.Column="0" Height="150" Margin="0,0,10,0"
+                                         SelectionMode="Multiple" DisplayMemberPath="НазваниеТега" 
+                                         Style="{StaticResource GreenListBoxStyle}"/>
+
+                                <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Right">
+                                    <Button x:Name="AddTagBtn" Content="Добавить" Width="100" Height="35" Margin="0,0,0,5"
+                                            Click="AddTagBtn_Click" Style="{StaticResource ButtonStyle}"/>
+
+                                    <Button x:Name="RemoveTagBtn" Content="Удалить" Width="100" Height="35" Margin="0,0,0,5"
+                                            Click="RemoveTagBtn_Click" Style="{StaticResource ButtonStyle}"/>
+
+                                    <Button x:Name="AddNewTagBtn" Content="Создать" Width="100" Height="35"
+                                            Click="AddNewTagBtn_Click" Style="{StaticResource ButtonStyle}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Grid.Row="2" Text="Выбранные теги:" Margin="0,10,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+
+                            <Border Grid.Row="3" Style="{StaticResource BorderStyle}" MaxHeight="80">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl x:Name="SelectedTagsItemsControl">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Margin="2" Style="{StaticResource BorderStyle}">
+                                                    <TextBlock Text="{Binding НазваниеТега}" Style="{StaticResource MiniTextBlockStyle}"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Rectangle Grid.Column="1" Fill="#b2cea2" Width="1" VerticalAlignment="Stretch"/>
+
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Ингредиенты:" Margin="0,0,0,10"
+                           Style="{StaticResource MiniTextBlockStyle}"/>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ListBox x:Name="IngredientsListBox" Grid.Column="0"
+                             Height="100" Margin="0,0,10,0"
+                             DisplayMemberPath="НазваниеИнгредиента"
+                             Style="{StaticResource GreenListBoxStyle}"/>
+
+                        <StackPanel Grid.Column="1" Orientation="Vertical">
+                            <Button Content="Создать" Width="100" Height="35" Margin="0,0,0,5"
+                                Click="AddNewIngredientBtn_Click"
+                                Style="{StaticResource ButtonStyle}"/>
+
+                            <Button x:Name="AddIngredientToRecipeBtn" Content="Добавить" Width="100" Height="35"
+                                Click="AddIngredientToRecipeBtn_Click"
+                                Style="{StaticResource ButtonStyle}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Ингредиенты рецепта:" Margin="0,10,0,5"
+                           Style="{StaticResource MiniTextBlockStyle}"/>
+
+                    <ItemsControl x:Name="IngredientsItemsControl" Margin="0,0,0,20">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,10" Style="{StaticResource BorderStyle}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0" Text="{Binding IngredientName}"
+                                               VerticalAlignment="Center" Margin="0,0,10,0"
+                                               Style="{StaticResource MiniTextBlockStyle}"/>
+
+                                        <TextBox Grid.Column="1" Text="{Binding Quantity}"
+                                             Height="30" Margin="0,0,10,0"
+                                             Style="{StaticResource TextBoxStyle}"/>
+
+                                        <TextBlock Grid.Column="2" Text="{Binding Unit}"
+                                               VerticalAlignment="Center" Margin="0,0,10,0"
+                                               Style="{StaticResource MiniTextBlockStyle}"/>
+
+                                        <Button Grid.Column="3" Content="Удалить" Width="100" Height="35"
+                                            Click="RemoveIngredient_Click"
+                                            Style="{StaticResource ButtonStyle}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="Шаги приготовления:" Margin="0,0,0,10"
+                           Style="{StaticResource MiniTextBlockStyle}"/>
+
+                    <ItemsControl x:Name="StepsItemsControl" Margin="0,0,0,20">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,10" Style="{StaticResource BorderStyle}">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Text="{Binding StepNumber, StringFormat='Шаг {0}:'}"
+                                               Margin="0,0,0,5" Style="{StaticResource MiniTextBlockStyle}"/>
+
+                                        <StackPanel Grid.Row="1" Orientation="Horizontal">
+                                            <TextBox Text="{Binding Description}" TextWrapping="Wrap"
+                                                 Height="60" Width="350" Margin="0,0,10,0"
+                                                 Style="{StaticResource TextBoxStyle}"/>
+
+                                            <Button Content="Удалить" Width="100" Height="35"
+                                                Click="RemoveStep_Click"
+                                                Style="{StaticResource ButtonStyle}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Button x:Name="AddStepBtn" Content="Добавить" Width="100" Height="35"
+                        Click="AddStep_Click" HorizontalAlignment="Left"
+                        Style="{StaticResource ButtonStyle}"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Отмена" Width="100" Height="35" Margin="0,0,10,0" Click="CancelBtn_Click"
+                Style="{StaticResource ButtonStyle}"/>
+            <Button Content="Сохранить изменения" Width="200" Height="35" Click="SaveRecipe_Click"
+                Style="{StaticResource ButtonStyle}"/>
+        </StackPanel>
+    </Grid>
+</Window>

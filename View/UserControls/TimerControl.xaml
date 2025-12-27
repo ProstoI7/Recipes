@@ -1,0 +1,24 @@
+﻿<UserControl x:Class="Recipes.View.UserControls.TimerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Recipes.View.UserControls"
+             mc:Ignorable="d" d:DesignHeight="130" d:DesignWidth="200">
+    <Grid>
+        <Border Style="{StaticResource BorderStyle}">
+            <StackPanel>
+                <TextBlock x:Name="NameTimer" Text="Мой таймер" Margin="0,0,0,3" Style="{StaticResource MiniTextBlockStyle}" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="TimeTimer" Text="00:00:00" Margin="0,0,0,3" Style="{StaticResource MiniTextBlockStyle}" HorizontalAlignment="Center"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="PauseTimerButton" Width="40" Height="40" Content="⏸️" Click="PauseTimerButton_Click" 
+                            ToolTip="Пауза" Style="{StaticResource ButtonStyle}"/>
+                    <Button x:Name="StopTimerButton" Width="40" Height="40" Content="⏹️" Click="StopTimerButton_Click" 
+                            ToolTip="Остановить" Style="{StaticResource ButtonStyle}"/>
+                </StackPanel>
+            </StackPanel>
+            
+        </Border>
+    </Grid>
+</UserControl>

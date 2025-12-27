@@ -1,0 +1,66 @@
+﻿<Window x:Class="Recipes.View.Windows.HomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Recipes.View.Windows"
+        mc:Ignorable="d"
+        WindowState="Maximized" 
+        Title="Рецепты" Icon="/Source/ikonka.ico"
+        MinHeight="700" MinWidth="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border x:Name="MenuPanel" Grid.Column="0" Background="#e4f1ec" MinWidth="80">
+            <Grid>
+                <Grid x:Name="CompactMenu" Visibility="Visible">
+                    <StackPanel Orientation="Vertical">
+                        <Button Width="55" Height="55" Content="▶️" Click="ToggleMenuButton_Click" 
+                                ToolTip="Развернуть меню" Style="{StaticResource ButtonStyle}"/>
+                        <Button Width="55" Height="55" Content="🔎" Click="SearchButton_Click" 
+                                ToolTip="Поиск рецептов" Style="{StaticResource ButtonStyle}"/>
+                        <Button Width="55" Height="55" Content="➕" Click="AddRecipeButton_Click" 
+                                ToolTip="Добавить рецепт" Style="{StaticResource ButtonStyle}"/>
+                        <Button Width="55" Height="55" Content="🏠" Click="HomeButton_Click" 
+                                ToolTip="Домашняя страница" Style="{StaticResource ButtonStyle}"/>
+                        <Button Width="55" Height="55" Content="📚" Click="BooksButton_Click" 
+                                ToolTip="Книги рецептов" Style="{StaticResource ButtonStyle}"/>
+                        <Button Width="55" Height="55" Content="⏰" Click="TimerButton_Click" 
+                                ToolTip="Таймер" Style="{StaticResource ButtonStyle}"/>
+                        <Button x:Name="AdminBtnCompact" Width="55" Height="55" Content="🛡️" 
+                                Click="AdminButton_Click" ToolTip="Панель администратора" 
+                                Style="{StaticResource ButtonStyle}" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Grid>
+                <Grid x:Name="ExpandedMenu" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <StackPanel Grid.Row="0" Orientation="Vertical">
+                        <Button Width="210" Height="55" Content="◀️ Свернуть меню" Click="ToggleMenuButton_Click" Style="{StaticResource ButtonStyle}"/>
+                        <Button Width="210" Height="55" Content="🔎 Поиск" Click="SearchButton_Click" Style="{StaticResource ButtonStyle}"/>
+                        <Button Width="210" Height="55" Content="➕ Добавить рецепт" Click="AddRecipeButton_Click" Style="{StaticResource ButtonStyle}"/>
+                        <Button Width="210" Height="55" Content="🏠 Домашняя страница" Click="HomeButton_Click" Style="{StaticResource ButtonStyle}"/>
+                        <Button Width="210" Height="55" Content="📚 Книги рецептов" Click="BooksButton_Click" Style="{StaticResource ButtonStyle}"/>
+                        <Button Width="210" Height="55" Content="⏰ Таймер" Click="TimerButton_Click" Style="{StaticResource ButtonStyle}"/>
+                        <Button x:Name="AdminBtnExpanded" Width="210" Height="55" Content="🛡️ Админ панель" 
+                                Click="AdminButton_Click" Style="{StaticResource ButtonStyle}" Visibility="Collapsed"/>
+                    </StackPanel>
+
+                    <Border x:Name="TimersPanel" Grid.Row="1" Margin="5,20,5,5" Visibility="Collapsed">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="300">
+                            <StackPanel x:Name="TimersStackPanel" Orientation="Vertical"></StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+        <Frame x:Name="MainFrame" Grid.Column="1" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>
